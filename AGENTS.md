@@ -23,6 +23,8 @@ Use `conversation_language` for chat and `project_language` for project content,
 3. Verify the acceptance criteria. Check documentation and links. Reproduce bugs, test changed behavior and inspect relevant UI states. Verify data survives migrations and test allowed and denied actions for each affected role. For broad, data or permission changes, run focused checks followed by the full suite.
 4. Use sample data. Run, verify and open user-facing changes locally for me to try. Retest affected flows after feedback. Report simulations, skipped checks and anything you could not launch.
 
+Before adding a test, check existing coverage. Use the fastest layer that reliably verifies the behavior. Reserve browser tests for critical user journeys and browser-specific behavior. A manual visual check can suffice for minor styling changes. Weigh runtime and maintenance costs. Simplify, merge or remove redundant tests while preserving coverage of distinct risks.
+
 ## Record and push
 
 Record each approved decision once in the private `PROJECT_DECISIONS.md`. Update the result and next step in `HANDOFF.md` when they change. Keep private notes out of the main repository and real credentials out of all repositories. If you suspect a leak, stop the affected operation and report its location without exposing the value.
