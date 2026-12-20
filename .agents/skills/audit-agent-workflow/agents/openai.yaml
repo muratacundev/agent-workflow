@@ -1,0 +1,4 @@
+interface:
+  display_name: "Agent Workflow Audit"
+  short_description: "Check this repository against agent-workflow"
+  default_prompt: "Use $audit-agent-workflow to compare only the current Git repository with agent-workflow and report differences without editing files."

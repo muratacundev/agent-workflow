@@ -19,8 +19,7 @@ If you kept an existing README, start with **“Run initial setup for this proje
 notebook/                     notebook-internal/
 ├── AGENTS.md                 ├── AGENTS.md
 ├── CLAUDE.md                 ├── HANDOFF.md
-├── GEMINI.md                 └── PROJECT_DECISIONS.md
-├── README.md
+├── README.md                 └── PROJECT_DECISIONS.md
 └── agent-workflow/
 ```
 
@@ -39,8 +38,23 @@ The main project contains the [shared instructions](AGENTS.md) and [blank templa
 | “Check the connections for both repositories.” | Reports the results without changing settings. |
 | “We're ready to push.” | Lists the candidate revisions and waits for approval. |
 
+## Check an existing project
+
+Open the project you want to check. Run the audit from anywhere in its Git working tree. The skill compares only that project with the local `agent-workflow` checkout and reports differences without editing files. Running it in the reference repository stops the audit without checking other projects.
+
+| Tool | Command |
+| --- | --- |
+| Codex | `$audit-agent-workflow` |
+| Claude Code | `/audit-agent-workflow` |
+
+These commands require the skill to be available in your project. If it only exists in a sibling checkout, ask your agent to **“Follow `../agent-workflow/.agents/skills/audit-agent-workflow/SKILL.md` to audit this repository.”** Keep the working directory in your project.
+
+For the file comparison alone, run `python ../agent-workflow/.agents/skills/audit-agent-workflow/scripts/compare.py` from your project root. If the reference is elsewhere, use the full path to its script. You can also select a reference checkout with `--reference <path>`.
+
+[Claude Code](https://code.claude.com/docs/en/skills) uses the same skill through a relative symbolic link in `.claude/skills/`. On Windows, check [symbolic link support](agent-workflow/setup.md#shared-skills-on-windows) before cloning.
+
 ## Tool support
 
 These files provide instructions for coding agents. Opening a folder alone does not run a program. Launching applications and working with GitHub depend on the tool's permissions.
 
-[Codex](https://learn.chatgpt.com/docs/agent-configuration/agents-md), [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/context/agent-instructions/README.md) and [Qwen Code](https://qwenlm.github.io/qwen-code-docs/en/users/features/memory/) can read the root `AGENTS.md`. One-line imports load the same instructions for [Claude Code](https://code.claude.com/docs/en/memory) and [Gemini CLI](https://geminicli.com/docs/reference/memport/).
+[Codex](https://learn.chatgpt.com/docs/agent-configuration/agents-md) reads the root `AGENTS.md`. [Claude Code](https://code.claude.com/docs/en/memory) loads the same instructions through the one-line import in `CLAUDE.md`.

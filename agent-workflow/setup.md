@@ -48,6 +48,12 @@ Check `git rev-parse --show-toplevel` and `git status --short --branch` in both 
 
 For GitHub, inspect `git remote get-url --all origin` and `git remote get-url --push --all origin` using the actual remote name. Compare the host, owner and repository. Keep raw URLs out of reports. Stop the transfer if both repositories point to the same destination or any push URL is unexpected. Test read access to the verified destination with `git ls-remote origin HEAD`. An empty repository may return no output. Check the exit code and verify write permission separately.
 
+### Shared skills on Windows
+
+For projects with shared skills, check that Windows allows [symbolic links](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/new-item) and that Git preserves them. Developer Mode allows standard users to create links on supported Windows versions. With [`core.symlinks=false`](https://git-scm.com/docs/git-config), Git checks out links as plain text. For a fresh clone with link support, use `git clone -c core.symlinks=true <verified-url>`.
+
+Verify that `.claude/skills/<name>/SKILL.md` opens the original skill. If the link is broken or was checked out as text, preserve existing files and report the affected skill. Avoid duplicate copies. Leave system permissions and Git settings unchanged unless authorized.
+
 ## 4. Create the private notes
 
 Use the [blank templates](templates/) to create only missing files in the verified private directory. Remove the final `.template` suffix and replace `{{PROJECT}}` in each new copy with the actual root folder name. Preserve existing records. Never put real project information into the blank templates.
@@ -56,7 +62,7 @@ Use the [blank templates](templates/) to create only missing files in the verifi
 - In `HANDOFF.md`, fill in `conversation_language` and `project_language`. If setup is incomplete, keep `setup = pending` and record the next step.
 - Read existing decisions in `PROJECT_DECISIONS.md`. Never invent decisions before the first conversation.
 
-Keep the workflow itself in English, including its guides, filenames, blank templates and instructions. Use the chosen project language for project-specific content, including entries in the private notes. Preserve technical keys, status values, links, the README marker, template placeholders and the `@AGENTS.md` and `@./AGENTS.md` imports. Confirm the scope before translating or renaming existing project content in bulk.
+Keep the workflow itself in English, including its guides, filenames, blank templates and instructions. Use the chosen project language for project-specific content, including entries in the private notes. Preserve technical keys, status values, links, the README marker, template placeholders and the `@AGENTS.md` import in `CLAUDE.md`. Confirm the scope before translating or renaming existing project content in bulk.
 
 ## 5. Verify completion
 

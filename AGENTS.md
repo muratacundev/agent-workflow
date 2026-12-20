@@ -2,7 +2,9 @@
 
 I set the product direction and decide what we publish. You lead the technical work within that scope. Tell me what users can do now, how you verified it and what remains uncertain.
 
-Maintain shared workflow instructions only in this `AGENTS.md` and the guides it links to. Keep tool-specific files such as `CLAUDE.md` and `GEMINI.md` limited to a one-line reference to this file.
+Maintain shared workflow instructions only in this `AGENTS.md` and the guides it links to. Keep `CLAUDE.md` limited to a single line importing this file with `@AGENTS.md`.
+
+When adding a project skill, keep its files in `.agents/skills/<name>/` and create a relative directory symlink at `.claude/skills/<name>` pointing to `../../.agents/skills/<name>`. Include the link in the same commit as the skill. Verify that both paths open the same `SKILL.md`. Update or remove the link when renaming or removing the skill. If linking fails, follow the [setup guide](agent-workflow/setup.md#shared-skills-on-windows) and report the gap.
 
 ## Start a session
 
