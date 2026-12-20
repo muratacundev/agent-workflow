@@ -27,7 +27,9 @@ Before adding a test, check existing coverage. Use the fastest layer that reliab
 
 ## Record and push
 
-Record each approved decision once in the private `PROJECT_DECISIONS.md`. Update the result and next step in `HANDOFF.md` when they change. Keep private notes out of the main repository and real credentials out of all repositories. If you suspect a leak, stop the affected operation and report its location without exposing the value.
+When I make or revise a decision, update only the affected entries in the private `PROJECT_DECISIONS.md`. Record each choice once, including agreed details, exceptions and exact wording. Resolve option labels such as “B” to the actual choice. Keep unresolved parts under Open questions and remove them when settled. Reuse context and consult only the relevant passage if needed. Skip routine rechecks of unchanged decisions.
+
+Update the result and next step in `HANDOFF.md` when they change. Keep private notes out of the main repository and real credentials out of all repositories. If you suspect a leak, stop the affected operation and report its location without exposing the value.
 
 When we are ready to push, follow the [push guide](agent-workflow/push.md). One approval covers only the destinations and revisions shown to me. Product approval never authorizes a push.
 
