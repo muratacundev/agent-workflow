@@ -2,13 +2,15 @@
 
 The [main guide](../AGENTS.md) explains when to use this file. Start with the scope of the user's request.
 
+For a new installation in an existing project, [inventory project rules](project-rules.md#before-editing) before editing. Merge the shared instructions into existing guides and [report the remaining rules](project-rules.md#report-before-removal) before finishing. Keep all local rules unless their removal is explicitly approved under that guide.
+
 | Situation | Action |
 | --- | --- |
 | Check only | Inspect settings and report gaps. Leave files, connections and setup status unchanged. |
 | Change one setting | Verify its current value, apply only the requested change and check the result. Preserve the original setup date. |
 | New project | Start with language preferences. An explicit setup request also works when the user has kept an existing README. |
 | Interrupted setup | If `setup = pending`, reuse the choices and next step in the private handoff. Skip completed steps. |
-| Completed setup | `setup = ready` takes precedence over a leftover README marker. Check only the unfinished step. |
+| Completed setup | `setup = ready` takes precedence over a leftover README marker. When the user invokes `setup` again, run `check` without reinstalling. Report the result and stop if current. For confirmed drift, show the proposed changes and run `update` only after explicit approval. Approval to remove duplicate local rules is separate. |
 
 ## 1. Choose two languages
 

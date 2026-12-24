@@ -5,13 +5,21 @@ This is how I work with coding agents to turn an idea into a working version. I 
 
 ## Start a project
 
-1. Extract the archive. Create a folder for your project, such as `notebook`. Copy the files and the `agent-workflow/` directory directly into it. You should see `notebook/AGENTS.md`. Leave the template's `.git` directory behind and preserve existing files.
-2. Open `notebook` in your coding tool and say **“Let's get started.”** If the tool does not load project instructions automatically, say **“Read and follow AGENTS.md in the project root.”**
-3. Choose your languages. For example, **“Chat with me in Spanish and use English for the project.”** This sets the language of the interface, code, private notes, documentation and GitHub messages. The workflow guides and blank templates stay in English.
+1. [Install the plugin](#install-the-agent-workflow-plugin) once. Open your project's folder in a new session. An empty folder such as `notebook` works even before you initialize Git.
+2. In Codex, type `$` and select `agent-workflow:setup`. In Claude Code, run `/agent-workflow:setup`.
+3. Choose your languages. For example, **“Chat with me in Spanish and use English for the project.”** The workflow guides and blank templates stay in English.
 4. The agent checks both GitHub destinations and asks you to create any missing repository or grant access where needed. Say so if you prefer to start locally. Never share passwords or keys in chat.
-5. Describe one task for the first user. For example, **“I want to save a note during a meeting and find it when I reopen the app.”** The agent asks only the questions that affect the first trial and then builds the workflow.
+5. Once setup is verified, describe one task for the first user. For example, **“I want to save a note during a meeting and find it when I reopen the app.”**
 
-If you kept an existing README, start with **“Run initial setup for this project.”**
+Setup creates missing workflow files and keeps private notes in a separate sibling repository. In an existing project, it merges the shared instructions with your own and [reviews local rules](#review-project-rules) with you. Run the same skill to resume an interrupted setup. A completed setup stays in place. Setup does not commit or push.
+
+During installation, `setup` runs `check` before changing an existing project, after installation and again after removing any duplicates you approve. Each installation check uses the workflow version being installed.
+
+If the workflow is already installed, `setup` runs [a read-only check](#check-an-existing-project) and stops when the rules are current. If shared rules are missing or outdated, it shows the proposed changes and asks before running [`update`](#update-an-existing-workflow). Removing redundant local rules still requires separate approval.
+
+### Manual setup
+
+Without the plugin, copy `AGENTS.md`, `CLAUDE.md`, `README.md` and the `agent-workflow/` directory from this repository into your project root. Preserve existing files and leave hidden directories behind. Ask the agent to **“Read AGENTS.md and run initial setup for this project.”** Continue from step 3 above.
 
 ## Where information lives
 
@@ -38,20 +46,61 @@ The main project contains the [shared instructions](AGENTS.md) and [blank templa
 | “Check the connections for both repositories.” | Reports the results without changing settings. |
 | “We're ready to push.” | Lists the candidate revisions and waits for approval. |
 
+## Install the Agent Workflow plugin
+
+This repository is also a plugin marketplace. Install **Agent Workflow** once in each tool you use. The plugin includes three skills, the guides and blank templates. Installing the plugin leaves projects unchanged. The helper scripts use Git and Python 3.10 or later.
+
+| Task | Codex skill picker | Claude Code |
+| --- | --- | --- |
+| Install, resume or check an existing installation | `agent-workflow:setup` | `/agent-workflow:setup` |
+| Compare without editing | `agent-workflow:check` | `/agent-workflow:check` |
+| Update an existing workflow | `agent-workflow:update` | `/agent-workflow:update` |
+
+### Codex
+
+In **Plugins**, choose **Add marketplace**, enter `muratacundev/agent-workflow`, then select **Agent Workflow** and install it. You can also use the CLI.
+
+```sh
+codex plugin marketplace add muratacundev/agent-workflow
+codex plugin add agent-workflow@agent-workflow
+```
+
+### Claude Code
+
+Run these commands in Claude Code. Choose user scope to make the plugin available across projects.
+
+```text
+/plugin marketplace add muratacundev/agent-workflow
+/plugin install agent-workflow@agent-workflow
+```
+
 ## Check an existing project
 
-Open the project you want to check. Run the audit from anywhere in its Git working tree. The skill compares only that project with the local `agent-workflow` checkout and reports differences without editing files. Running it in the reference repository stops the audit without checking other projects.
+Start a new session in the Git project you want to check. In Codex, type `$` and select `agent-workflow:check`. In Claude Code, run `/agent-workflow:check`.
 
-| Tool | Command |
-| --- | --- |
-| Codex | `$audit-agent-workflow` |
-| Claude Code | `/audit-agent-workflow` |
+The `check` skill reports missing, outdated and project-specific rules without editing files. It checks only the current Git working tree, even when started in a subdirectory. Running it inside the reference repository stops the check.
 
-These commands require the skill to be available in your project. If it only exists in a sibling checkout, ask your agent to **“Follow `../agent-workflow/.agents/skills/audit-agent-workflow/SKILL.md` to audit this repository.”** Keep the working directory in your project.
+The skill uses an explicit reference path if you supply one, then looks for an `agent-workflow` checkout beside your project. Otherwise it uses the installed plugin's rules. Update the plugin to pick up newer bundled rules. The file comparison helper uses Git and Python 3.10 or later.
 
-For the file comparison alone, run `python ../agent-workflow/.agents/skills/audit-agent-workflow/scripts/compare.py` from your project root. If the reference is elsewhere, use the full path to its script. You can also select a reference checkout with `--reference <path>`.
+For a local file comparison without the plugin, run `python ../agent-workflow/.agents/skills/check/scripts/compare.py` from your project root. If the reference is elsewhere, use the full script path and pass `--reference <path>`.
 
-[Claude Code](https://code.claude.com/docs/en/skills) uses the same skill through a relative symbolic link in `.claude/skills/`. On Windows, check [symbolic link support](agent-workflow/setup.md#shared-skills-on-windows) before cloning.
+## Update an existing workflow
+
+In the project you want to update, select `agent-workflow:update` in Codex or run `/agent-workflow:update` in Claude Code. It uses the same reference selection as `check`. If you rely on the bundled rules, update the plugin first to get the latest published version.
+
+The agent merges changes to shared instructions, guides, templates and imports while preserving your local rules and work in progress. It checks the result and reports any unresolved conflicts. Running `update` does not reinstall the project, commit or push.
+
+### Review project rules
+
+Both `setup` and `update` [review local rules](agent-workflow/project-rules.md) with you. The report explains what each rule adds, where it lives and whether the shared workflow already covers it. For example, a requirement to run a specific test suite stays in place even if the workflow already requires tests.
+
+Only fully covered duplicates qualify for removal. Choose all listed candidates, specific IDs or none. The agent keeps every local rule until you approve its removal, then verifies the result and reports what remains.
+
+## Maintain the marketplace
+
+Both plugin manifests load `.agents/skills/`. Keep the versions in `.codex-plugin/plugin.json` and `.claude-plugin/plugin.json` in sync and bump both when releasing changes to skills or bundled rules. The catalogs at `.agents/plugins/marketplace.json` and `.claude-plugin/marketplace.json` both package the repository root.
+
+For local testing, replace `muratacundev/agent-workflow` in the marketplace commands with the absolute path to this checkout. When developing skills in this repository, follow the [symbolic link instructions for Windows](agent-workflow/setup.md#shared-skills-on-windows). Marketplace users do not need to create links.
 
 ## Tool support
 

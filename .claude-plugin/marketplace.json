@@ -1,0 +1,14 @@
+{
+  "name": "agent-workflow",
+  "description": "Shared workflow skills for coding projects.",
+  "owner": {
+    "name": "Murat Acun"
+  },
+  "plugins": [
+    {
+      "name": "agent-workflow",
+      "source": "./",
+      "description": "Set up, check and update Agent Workflow while preserving project-specific rules."
+    }
+  ]
+}

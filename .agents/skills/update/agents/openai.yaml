@@ -1,0 +1,4 @@
+interface:
+  display_name: "Update Agent Workflow"
+  short_description: "Update workflow rules and review project exceptions"
+  default_prompt: "Use $update to update Agent Workflow, explain which project rules are still needed and ask before removing any duplicates."

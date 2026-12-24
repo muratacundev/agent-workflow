@@ -1,0 +1,4 @@
+interface:
+  display_name: "Check Agent Workflow"
+  short_description: "Check this repository against agent-workflow"
+  default_prompt: "Use $check to compare only the current Git repository with agent-workflow and report differences without editing files."

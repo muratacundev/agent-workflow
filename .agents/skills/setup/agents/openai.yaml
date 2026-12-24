@@ -1,0 +1,4 @@
+interface:
+  display_name: "Set Up Agent Workflow"
+  short_description: "Install, resume or check Agent Workflow"
+  default_prompt: "Use $setup to set up Agent Workflow or check the existing installation and ask before updating it."

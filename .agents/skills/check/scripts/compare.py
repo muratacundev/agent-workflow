@@ -96,7 +96,7 @@ def current_project():
     except FileNotFoundError:
         raise SystemExit("Git is required to locate the current repository.") from None
     except subprocess.CalledProcessError:
-        raise SystemExit("Run the audit inside a Git working tree.") from None
+        raise SystemExit("Run the check inside a Git working tree.") from None
     return Path(root.decode("utf-8").rstrip("\r\n")).resolve()
 
 
@@ -104,11 +104,15 @@ def default_reference(project):
     sibling = project.parent / GUIDES
     if sibling.is_dir():
         return sibling
-    # A shared skill may link back to the reference checkout elsewhere.
-    return next(
-        (p for p in Path(__file__).resolve().parents if p.name.casefold() == GUIDES),
-        sibling,
-    )
+    # Installed plugins live in versioned directories. Find the root that
+    # owns this skill, without treating the surrounding cache as a checkout.
+    for parent in Path(__file__).resolve().parents:
+        if parent.name == ".agents":
+            root = parent.parent
+            if root.name.casefold() == GUIDES or (parent / "plugins/marketplace.json").is_file():
+                return root
+            break
+    return sibling
 
 
 def main():
@@ -117,10 +121,10 @@ def main():
     args = parser.parse_args()
     project = current_project()
     if project.name.casefold().endswith("-internal"):
-        parser.error("Run the audit from the main project, outside its private notes.")
+        parser.error("Run the check from the main project, outside its private notes.")
     root = (args.reference or default_reference(project)).resolve()
     if project.name.casefold() == GUIDES or project == root:
-        print("This is the reference repository. Run the audit from the project to check.")
+        print("This is the reference repository. Run the check from the project you want to review.")
         return
     if (
         root.name.casefold().endswith("-internal")
