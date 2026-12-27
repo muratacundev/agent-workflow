@@ -35,7 +35,7 @@ The main project contains the [shared instructions](AGENTS.md) and [blank templa
 
 - [Setup](agent-workflow/setup.md) takes the project name from the folder. It saves the language preferences, setup status and verification date in the private [handoff](agent-workflow/templates/HANDOFF.md.template). Once the record is verified, the agent removes the starter marker from the project copy of this README.
 - During the [first conversation](agent-workflow/decisions.md), the agent records approved rules in [project decisions](agent-workflow/templates/PROJECT_DECISIONS.md.template). The handoff captures the latest test and the next task. Contributors without private access can continue with shared documentation.
-- [Before pushing](agent-workflow/push.md), the agent shows the destination, revision, files and test results for each repository. **One approval covers the list shown.** You can also approve a single repository.
+- [Before pushing](agent-workflow/push.md), the agent verifies the changes, destination and tests. **A direct request to send the work to GitHub is your approval.** You can limit the request to a specific repository or ask to review the changes first.
 
 ## Later sessions
 
@@ -44,7 +44,8 @@ The main project contains the [shared instructions](AGENTS.md) and [blank templa
 | “Let's pick up where we left off.” | Compares the handoff with the local revision and resumes the open task. |
 | “Let's archive notes instead of deleting them.” | Updates the decision, changes the behavior and opens the new version. |
 | “Check the connections for both repositories.” | Reports the results without changing settings. |
-| “We're ready to push.” | Lists the candidate revisions and waits for approval. |
+| “Send these changes to GitHub.” | Checks the changes and pushes them without asking again. |
+| “Commit this.” | Creates a local commit and leaves GitHub unchanged. |
 
 ## Install the Agent Workflow plugin
 

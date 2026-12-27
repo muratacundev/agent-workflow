@@ -32,4 +32,4 @@ Tell the user where to go, what to do and what to expect. If you could not open 
 
 For example, if the user wants to archive notes instead of deleting them, clarify what should happen to existing notes if needed. Update the decision, implement the change and verify that the notes are preserved and the old action is gone. Reopen the updated version.
 
-Prepare the [push summary](push.md) when the user is satisfied or requests a push. Avoid asking for push approval after every trial.
+When the user requests a push, follow the [push guide](push.md) without asking for the same approval again. If the user only approves the feature, keep the work local.

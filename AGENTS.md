@@ -99,7 +99,7 @@
 | Why | Rule |
 | --- | --- |
 | A push can share unintended files or trigger a deployment. The final check ties the reviewed work to its destination. | When we are ready to push, follow the [push guide](agent-workflow/push.md). |
-| I may want to try a feature locally, publish only one repository or review a revised commit before it goes live. | One approval covers only the destinations and revisions shown to me. Product approval never authorizes a push. |
+| Asking twice delays publication without giving me a new decision. I may still want to limit which changes or repositories go live. | My explicit instruction to push or send the work to GitHub is approval for that push, even before the commit exists. Run the checks and proceed without asking again. Honor exclusions and ask only about unclear or changed scope. Product approval or a commit request alone never authorizes a push. |
 | The remote branch is the evidence that the intended commit arrived, especially after a connection interruption. | After each push, confirm it succeeded and verify that the remote branch points to the expected commit. |
 | Waiting for a background run can delay the handoff even after the push is verified. | Unless I explicitly ask, do not wait for GitHub Actions or poll for results. |
 | A run may fail after the session ends. Checking once on return catches failures before new work relies on that revision. | At the start of the next work session, check the latest relevant run once and flag any failure. |

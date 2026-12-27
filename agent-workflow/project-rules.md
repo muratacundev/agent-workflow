@@ -28,7 +28,7 @@ Report in the conversation language. List **every** remaining local rule, includ
 
 Compare the trigger, actor, required steps, constraints, exceptions, approval and verification. Check a concrete example under both versions. Similar wording, translation, a file match or a rule in the reference alone cannot establish redundancy. The surviving instruction must load in the actual project without relying on the proposed deletion or another candidate. A sole copy stays in place.
 
-For example, a local rule requiring a payment regression test adds a specific check to a general testing rule. Keep it. A local repeat of the exact push approval requirement may be removable if the shared push guide already applies to the same pushes and remains linked.
+For example, a local rule requiring a payment regression test adds a specific check to a general testing rule. Keep it. A local rule requiring a second review before every push is also stricter than the [shared push guide](push.md). Flag the difference and preserve it unless the user changes that project rule.
 
 ## Optional cleanup
 
