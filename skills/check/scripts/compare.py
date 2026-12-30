@@ -104,15 +104,8 @@ def default_reference(project):
     sibling = project.parent / GUIDES
     if sibling.is_dir():
         return sibling
-    # Installed plugins live in versioned directories. Find the root that
-    # owns this skill, without treating the surrounding cache as a checkout.
-    for parent in Path(__file__).resolve().parents:
-        if parent.name == ".agents":
-            root = parent.parent
-            if root.name.casefold() == GUIDES or (parent / "plugins/marketplace.json").is_file():
-                return root
-            break
-    return sibling
+    # <package>/skills/check/scripts/compare.py, also in versioned plugin caches.
+    return Path(__file__).resolve().parents[3]
 
 
 def main():

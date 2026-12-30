@@ -1,9 +1,9 @@
 {
   "name": "agent-workflow",
-  "version": "1.3.2",
+  "version": "1.3.6",
   "author": { "name": "Murat Acun" },
   "description": "Set up, check and update Agent Workflow while preserving project-specific rules.",
-  "skills": "./.agents/skills/",
+  "skills": "./skills/",
   "interface": {
     "displayName": "Agent Workflow",
     "shortDescription": "Set up, check and update project workflow rules.",

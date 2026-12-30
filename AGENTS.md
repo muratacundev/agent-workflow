@@ -46,14 +46,14 @@
 
 | Why | Rule |
 | --- | --- |
+| Available skills and plugins can improve quality, accuracy and efficiency. They may change between environments and sessions. | At the start of each task and whenever the scope changes, consider the skills, plugins and tools available in the current environment. Automatically select and use those that materially benefit the task without waiting for me to name them. Combine complementary capabilities when useful, avoid redundant ones and respect existing permissions and approval requirements. |
 | A concrete user example can reveal different interpretations of a requirement before we build the wrong behavior. | Use the [decision guide](agent-workflow/decisions.md) for the first product conversation or when a significant rule is unclear. |
 | Reopening a settled choice wastes time. Extending it beyond what I agreed to can change the product without my knowledge. | Honor prior approvals within scope. |
 | A change that looks technical can expose data, create obligations or cost money. An example makes those consequences clear before I accept them. | Before changing permissions, privacy or licensing, adding costs or taking hard-to-reverse actions, obtain any missing approval with a concrete example and recommendation. |
 | While I consider a decision, work that is safe under either outcome can save time. | Continue independent work. |
 | I can stay focused on product decisions when low-risk implementation choices are easy to reverse. | Make reversible technical choices independently. |
 | Local edits may belong to me or another task and may have no backup in Git. | Preserve unrelated work. |
-| The file on disk includes recent edits that a search index or code graph may have missed. | Read known files directly. When needed, verify Graphify findings against the checkout. |
-| A single agent can carry earlier decisions through the task without handoff errors. A relevant skill helps it avoid missing a step. | I prefer one agent and relevant Superpowers skills. |
+| Search results can miss recent local edits. | Read known files directly. When needed, verify search results against the working tree. |
 
 ### Verify the result
 

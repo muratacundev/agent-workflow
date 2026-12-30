@@ -4,8 +4,8 @@ import subprocess
 from pathlib import Path
 
 
-# <source>/.agents/skills/setup/scripts/install.py
-SOURCE = Path(__file__).resolve().parents[4]
+# <package>/skills/setup/scripts/install.py
+SOURCE = Path(__file__).resolve().parents[3]
 GUIDES = ("setup.md", "decisions.md", "push.md", "project-rules.md")
 NOTES = ("AGENTS.md", "HANDOFF.md", "PROJECT_DECISIONS.md")
 

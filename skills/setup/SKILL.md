@@ -5,7 +5,7 @@ description: Install or resume Agent Workflow when the user requests setup. For 
 
 # Set up Agent Workflow
 
-Use the root containing this skill's `.agents/skills/setup/` directory as the read-only source. Resolve symlinks first. Read its `AGENTS.md`, `agent-workflow/setup.md` and `agent-workflow/project-rules.md`. Follow the setup steps in order and use the project rules guide for the inventory, merge and removal decision.
+Use the root containing this skill's `skills/setup/` directory as the read-only source. Resolve symlinks first. Read its `AGENTS.md`, `agent-workflow/setup.md` and `agent-workflow/project-rules.md`. Follow the setup steps in order and use the project rules guide for the inventory, merge and removal decision.
 
 ## Identify the project
 
@@ -19,19 +19,19 @@ Follow existing project instructions. For an authorized private sibling, follow 
 
 ## Installed workflow
 
-1. Run the read-only procedure in `<package>/.agents/skills/check/SKILL.md` with its normal reference selection (explicit path, sibling checkout, then bundled rules). Record the actual reference path and revision or plugin version. Do not run the installer, repeat setup questions, change settings or edit either repository during this check.
+1. Run the read-only procedure in `<package>/skills/check/SKILL.md` with its normal reference selection (explicit path, sibling checkout, then bundled rules). Record the actual reference path and revision or plugin version. Do not run the installer, repeat setup questions, change settings or edit either repository during this check.
 2. If the workflow is current, report that result against the checked reference and stop. Local additions, approved exceptions and file differences alone do not imply an outdated workflow. If the check fails or the direction of a change is uncertain, report the gap and stop without guessing or downgrading.
 3. For confirmed missing or outdated shared rules, summarize the findings, affected files and proposed changes. Ask whether to apply these changes with `update`. The setup request itself grants no update approval. On refusal, silence or an unclear answer, leave everything unchanged.
-4. After explicit approval, follow `<package>/.agents/skills/update/SKILL.md` in the same project and session. Pass the checked root as `--reference "<path>"` to its comparison. If the target, reference or proposed changes have shifted, refresh the report and obtain approval for the changed scope before editing. Complete the update's verification and local rule review. Removing duplicates requires separate approval. End here without returning to installation.
+4. After explicit approval, follow `<package>/skills/update/SKILL.md` in the same project and session. Pass the checked root as `--reference "<path>"` to its comparison. If the target, reference or proposed changes have shifted, refresh the report and obtain approval for the changed scope before editing. Complete the update's verification and local rule review. Removing duplicates requires separate approval. End here without returning to installation.
 
 ## Initial or interrupted setup
 
 Before any writes, follow **Before editing** in the project rules guide. Include existing instructions even when the project has never used Agent Workflow. On resume, account for earlier setup changes when distinguishing local and shared rules.
 
-For each installation check, follow the read-only procedure in `<package>/.agents/skills/check/SKILL.md`, including its rule and link review. Run the shared helper from the main project root against the exact files being installed.
+For each installation check, follow the read-only procedure in `<package>/skills/check/SKILL.md`, including its rule and link review. Run the shared helper from the main project root against the exact files being installed.
 
 ```sh
-python "<package>/.agents/skills/check/scripts/compare.py" --reference "<package>"
+python "<package>/skills/check/scripts/compare.py" --reference "<package>"
 ```
 
 If Python is unavailable, follow the manual comparison in `check`. Keep each check read-only and return to setup for edits. Compare findings across runs. Inspect intentional differences instead of requiring identical files.

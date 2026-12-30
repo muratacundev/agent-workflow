@@ -19,7 +19,7 @@ If the workflow is already installed, `setup` runs [a read-only check](#check-an
 
 ### Manual setup
 
-Without the plugin, copy `AGENTS.md`, `CLAUDE.md`, `README.md` and the `agent-workflow/` directory from this repository into your project root. Preserve existing files and leave hidden directories behind. Ask the agent to **“Read AGENTS.md and run initial setup for this project.”** Continue from step 3 above.
+Without the plugin, copy `AGENTS.md`, `CLAUDE.md`, `README.md` and the `agent-workflow/` directory from this repository into your project root. Preserve existing files. Leave the plugin’s `skills/` directory and hidden directories behind. Ask the agent to **“Read AGENTS.md and run initial setup for this project.”** Continue from step 3 above.
 
 ## Where information lives
 
@@ -49,7 +49,7 @@ The main project contains the [shared instructions](AGENTS.md) and [blank templa
 
 ## Install the Agent Workflow plugin
 
-This repository is also a plugin marketplace. Install **Agent Workflow** once in each tool you use. The plugin includes three skills, the guides and blank templates. Installing the plugin leaves projects unchanged. The helper scripts use Git and Python 3.10 or later.
+This repository is also a plugin marketplace. Install **Agent Workflow** once in each tool you use. The plugin includes three skills, the guides and blank templates. Installing the plugin leaves projects unchanged. No other plugins are required. The helper scripts use Git and Python 3.10 or later.
 
 | Task | Codex skill picker | Claude Code |
 | --- | --- | --- |
@@ -83,7 +83,7 @@ The `check` skill reports missing, outdated and project-specific rules without e
 
 The skill uses an explicit reference path if you supply one, then looks for an `agent-workflow` checkout beside your project. Otherwise it uses the installed plugin's rules. Update the plugin to pick up newer bundled rules. The file comparison helper uses Git and Python 3.10 or later.
 
-For a local file comparison without the plugin, run `python ../agent-workflow/.agents/skills/check/scripts/compare.py` from your project root. If the reference is elsewhere, use the full script path and pass `--reference <path>`.
+For a local file comparison without the plugin, run `python ../agent-workflow/skills/check/scripts/compare.py` from your project root. If the reference is elsewhere, use the full script path and pass `--reference <path>`.
 
 ## Update an existing workflow
 
@@ -99,9 +99,11 @@ Only fully covered duplicates qualify for removal. Choose all listed candidates,
 
 ## Maintain the marketplace
 
-Both plugin manifests load `.agents/skills/`. Keep the versions in `.codex-plugin/plugin.json` and `.claude-plugin/plugin.json` in sync and bump both when releasing changes to skills or bundled rules. The catalogs at `.agents/plugins/marketplace.json` and `.claude-plugin/marketplace.json` both package the repository root.
+Both tools read the same catalog at `.claude-plugin/marketplace.json`. Keep its plugin source set to `./` so it includes the guides and templates alongside the skills.
 
-For local testing, replace `muratacundev/agent-workflow` in the marketplace commands with the absolute path to this checkout. When developing skills in this repository, follow the [symbolic link instructions for Windows](agent-workflow/setup.md#shared-skills-on-windows). Marketplace users do not need to create links.
+Keep the plugin skills in `skills/` at the repository root. Codex loads this directory through `.codex-plugin/plugin.json`. Claude Code discovers it by default. Keep the versions in `.codex-plugin/plugin.json` and `.claude-plugin/plugin.json` in sync and bump both when releasing changes to skills or bundled rules.
+
+For local testing, replace `muratacundev/agent-workflow` in the marketplace commands with the absolute path to this checkout. Install the plugin from that local marketplace to test `check`, `setup` and `update`. The plugin needs no symbolic links. The [shared skill instructions](agent-workflow/setup.md#shared-skills-on-windows) still apply to project-specific skills in `.agents/skills/`.
 
 ## Tool support
 

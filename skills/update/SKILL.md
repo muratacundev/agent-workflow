@@ -5,15 +5,15 @@ description: Bring an existing project's Agent Workflow rules up to date while p
 
 # Update Agent Workflow
 
-Work in the Git project where the user invoked this skill. For a check or explanation only, leave files unchanged. Resolve this skill's real directory first. The package root is the folder containing `.agents/skills/update/`. Read its `agent-workflow/project-rules.md` before editing and follow it throughout the update.
+Work in the Git project where the user invoked this skill. For a check or explanation only, leave files unchanged. Resolve this skill's real directory first. The package root is the folder containing `skills/update/`. Read its `agent-workflow/project-rules.md` before editing and follow it throughout the update.
 
 ## Establish the comparison
 
 1. Follow the project's instructions and authorized private handoff procedure. Resolve the working tree with `git rev-parse --show-toplevel`. Stop outside Git, in the reference repository, in a plugin cache or in a private `-internal` repository. If no workflow has been installed, recommend `setup`. Do not initialize repositories, rerun setup, or change user settings during an update.
-2. Use the read-only comparison procedure in the package's `.agents/skills/check/SKILL.md`. From the invocation directory run the following command, replacing `<package>` with the absolute package root. If Python is unavailable, perform the same comparison manually.
+2. Use the read-only comparison procedure in the package's `skills/check/SKILL.md`. From the invocation directory run the following command, replacing `<package>` with the absolute package root. If Python is unavailable, perform the same comparison manually.
 
    ```sh
-   python "<package>/.agents/skills/check/scripts/compare.py"
+   python "<package>/skills/check/scripts/compare.py"
    ```
 
    Pass `--reference "<path>"` for a user-selected reference. Otherwise prefer the sibling `agent-workflow` checkout, then the bundled rules. Verify the selected source is complete, distinct from the project and appropriate before applying it. Stop on an invalid source. Identify the revision and local changes or the installed version. Never claim a snapshot is the latest upstream without verification. Use the same reference for verification.
