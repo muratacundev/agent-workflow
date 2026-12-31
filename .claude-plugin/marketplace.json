@@ -1,6 +1,6 @@
 {
   "name": "agent-workflow",
-  "description": "Shared workflow skills for coding projects.",
+  "description": "Agent Workflow for coding projects.",
   "owner": {
     "name": "Murat Acun"
   },
@@ -8,7 +8,7 @@
     {
       "name": "agent-workflow",
       "source": "./",
-      "description": "Set up, check and update Agent Workflow while preserving project-specific rules."
+      "description": "Check the plugin version and project rules. Ask before setup and request separate approval for plugin and project updates."
     }
   ]
 }

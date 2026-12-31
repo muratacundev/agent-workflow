@@ -1,18 +1,64 @@
-"""Compare the current Git working tree with the local agent-workflow reference."""
+"""Compare the current Git working tree with the installed Agent Workflow plugin."""
 import argparse
+import json
 import re
 import subprocess
+from http.client import HTTPException
 from pathlib import Path
+from urllib.request import urlopen
 
 ROOT_FILES = ("AGENTS.md", "CLAUDE.md")
 GUIDES = "agent-workflow"
 OLD_GUIDES = "agents-workflow"
-MARKER = re.compile(r"<!--\s*[\w.-]+:starter-readme\s*-->")
+PACKAGE = Path(__file__).resolve().parents[3]
+UPSTREAM = "https://raw.githubusercontent.com/muratacundev/agent-workflow/main"
 LINK = re.compile(r"\]\(([^()\s]+)\)")
 
 
 def read(path):
     return path.read_text(encoding="utf-8-sig").rstrip("\n")
+
+
+def manifest_version(data):
+    manifest = json.loads(data)
+    if not isinstance(manifest, dict) or manifest.get("name") != "agent-workflow":
+        raise ValueError("Unexpected plugin.")
+    version = manifest.get("version")
+    if not isinstance(version, str) or not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", version):
+        raise ValueError("Expected a stable major.minor.patch version.")
+    if any(str(int(part)) != part for part in version.split(".")):
+        raise ValueError("Version numbers cannot have leading zeros.")
+    return version
+
+
+def installed_version():
+    manifests = [".codex-plugin/plugin.json", ".claude-plugin/plugin.json"]
+    versions = {
+        path: manifest_version(read(PACKAGE / path))
+        for path in manifests if (PACKAGE / path).is_file()
+    }
+    if len(set(versions.values())) != 1:
+        raise ValueError("Missing or inconsistent plugin versions.")
+    return next(iter(versions.items()))
+
+
+def check_version(path, installed):
+    # Only this explicit mode contacts GitHub. Never send project or installation data.
+    print(f"Installed: {installed}")
+    try:
+        with urlopen(f"{UPSTREAM}/{path}", timeout=5) as response:
+            published = manifest_version(response.read(65536))
+    except (OSError, HTTPException, ValueError, RecursionError):
+        raise SystemExit("Published version unknown. Continue with the installed plugin.") from None
+    print(f"Published: {published}")
+    current = tuple(map(int, installed.split(".")))
+    latest = tuple(map(int, published.split(".")))
+    if latest > current:
+        print("Plugin update available.")
+    elif latest < current:
+        print("Installed version is newer. Do not downgrade.")
+    else:
+        print("Plugin versions match.")
 
 
 def inventory(root):
@@ -51,13 +97,6 @@ def inspect(root):
             print(f"  unreadable: {name}")
             continue
         check_links(root, path, contents[name])
-    readme = root / "README.md"
-    if readme.is_file() and readme.resolve().is_relative_to(root):
-        with readme.open(encoding="utf-8-sig") as stream:
-            found = MARKER.fullmatch(stream.readline().rstrip("\n"))
-            print("  README first line:", found[0] if found else "no starter marker")
-    else:
-        print("  README unavailable")
     return contents
 
 
@@ -75,10 +114,8 @@ def compare(source, project):
         if value == expected and key == name:
             same += 1
             continue
-        normalized = value.replace(OLD_GUIDES + "/", GUIDES + "/").replace(
-            "my-agents-workflow:starter-readme", "agent-workflow:starter-readme"
-        )
-        label = "path/marker only" if normalized == expected else "review content"
+        normalized = value.replace(OLD_GUIDES + "/", GUIDES + "/")
+        label = "path only" if normalized == expected else "review content"
         print(f"  {label}: {key}")
     print(f"  matching files: {same}/{len(source)}")
     if missing:
@@ -100,34 +137,53 @@ def current_project():
     return Path(root.decode("utf-8").rstrip("\r\n")).resolve()
 
 
-def default_reference(project):
-    sibling = project.parent / GUIDES
-    if sibling.is_dir():
-        return sibling
-    # <package>/skills/check/scripts/compare.py, also in versioned plugin caches.
-    return Path(__file__).resolve().parents[3]
-
-
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--reference", type=Path, help="path to the agent-workflow checkout")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--reference", type=Path, help="optional package root for a read-only audit")
+    mode.add_argument("--check-version", action="store_true", help="check the published plugin version on GitHub only")
+    mode.add_argument("--expect-version", help="require this installed version for a local comparison")
     args = parser.parse_args()
+    if args.check_version or args.expect_version is not None:
+        try:
+            path, version = installed_version()
+        except (OSError, ValueError, RecursionError):
+            parser.error("Cannot verify installed Agent Workflow version. Check the plugin manifests.")
+        if args.check_version:
+            check_version(path, version)
+            return
+        if version != args.expect_version:
+            parser.error(f"Expected Agent Workflow {args.expect_version}, found {version}. Recheck the proposed changes.")
+        print(f"Installed: {version}")
     project = current_project()
     if project.name.casefold().endswith("-internal"):
         parser.error("Run the check from the main project, outside its private notes.")
-    root = (args.reference or default_reference(project)).resolve()
-    if project.name.casefold() == GUIDES or project == root:
+    root = (args.reference or PACKAGE).resolve()
+    reference = root / "templates/project"
+    # Explicit audits can compare against older releases with root-level guides.
+    if args.reference and not reference.is_dir() and (root / GUIDES).is_dir():
+        reference = root
+    if (
+        project.name.casefold() == GUIDES
+        or project == PACKAGE
+        or project == root
+        or project == reference
+        or (
+            (project / "templates/project/AGENTS.md").is_file()
+            and (project / "skills/check/scripts/compare.py").is_file()
+        )
+    ):
         print("This is the reference repository. Run the check from the project you want to review.")
         return
     if (
         root.name.casefold().endswith("-internal")
-        or not (root / "AGENTS.md").is_file()
-        or not (root / GUIDES).is_dir()
+        or not reference.resolve().is_relative_to(root)
+        or not all((reference / name).is_file() for name in ROOT_FILES)
     ):
-        parser.error("Reference unavailable. Pass --reference with the agent-workflow root.")
-    print(f"Reference: {root}")
-    source = inspect(root)
-    if not source.get("AGENTS.md") or not any(k.startswith(GUIDES + "/") for k in source):
+        parser.error("Agent Workflow templates unavailable. Check the selected package.")
+    print(f"Reference: {reference}")
+    source = inspect(reference)
+    if not source.get("AGENTS.md") or source.get("CLAUDE.md") != "@AGENTS.md":
         parser.error("Incomplete reference. Check the workflow layout before comparing.")
     compare(source, project)
 

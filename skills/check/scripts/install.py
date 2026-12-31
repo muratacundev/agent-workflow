@@ -4,9 +4,11 @@ import subprocess
 from pathlib import Path
 
 
-# <package>/skills/setup/scripts/install.py
+# <package>/skills/check/scripts/install.py
 SOURCE = Path(__file__).resolve().parents[3]
-GUIDES = ("setup.md", "decisions.md", "push.md", "project-rules.md")
+MAIN_TEMPLATE = SOURCE / "templates/project"
+PRIVATE_TEMPLATE = SOURCE / "templates/project-internal"
+PROJECT_FILES = ("AGENTS.md", "CLAUDE.md")
 NOTES = ("AGENTS.md", "HANDOFF.md", "PROJECT_DECISIONS.md")
 
 
@@ -24,11 +26,8 @@ def require_root(path):
         raise SystemExit(f"{path.name} must be its own Git root.")
 
 
-def starter_files():
-    names = ["AGENTS.md", "CLAUDE.md", "README.md"]
-    names.extend(f"agent-workflow/{name}" for name in GUIDES)
-    names.extend(f"agent-workflow/templates/{name}.template" for name in NOTES)
-    return {name: (SOURCE / name).read_bytes() for name in names}
+def project_files():
+    return {name: (MAIN_TEMPLATE / name).read_bytes() for name in PROJECT_FILES}
 
 
 def private_files(project, chat, language):
@@ -37,7 +36,7 @@ def private_files(project, chat, language):
             raise SystemExit("Provide two nonempty, single-line language names.")
     files = {}
     for name in NOTES:
-        template = SOURCE / "agent-workflow/templates" / f"{name}.template"
+        template = PRIVATE_TEMPLATE / name
         body = template.read_text(encoding="utf-8").replace("{{PROJECT}}", project.name)
         if name == "HANDOFF.md":
             body = body.replace("conversation_language =\n", f"conversation_language = {chat}\n")
@@ -81,6 +80,10 @@ def main():
     if (
         project.name.casefold() == "agent-workflow"
         or project.name.casefold().endswith("-internal")
+        or (
+            (project / "templates/project/AGENTS.md").is_file()
+            and (project / "skills/check/scripts/compare.py").is_file()
+        )
         or project.is_relative_to(SOURCE)
         or SOURCE.is_relative_to(project)
     ):
@@ -91,7 +94,7 @@ def main():
         require_root(sibling)
         create_missing(sibling, private_files(project, *args.private))
     else:
-        create_missing(project, starter_files())
+        create_missing(project, project_files())
 
 
 if __name__ == "__main__":

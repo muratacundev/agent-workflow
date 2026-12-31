@@ -1,6 +1,7 @@
 {
   "name": "agent-workflow",
-  "version": "1.3.6",
+  "version": "2.0.0",
+  "license": "MIT-0",
   "author": { "name": "Murat Acun" },
-  "description": "Set up, check and update Agent Workflow while preserving project-specific rules."
+  "description": "Check the plugin version and project rules. Ask before setup and request separate approval for plugin and project updates."
 }

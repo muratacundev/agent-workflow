@@ -1,4 +1,4 @@
 interface:
   display_name: "Check Agent Workflow"
-  short_description: "Check this repository against agent-workflow"
-  default_prompt: "Use $check to compare only the current Git repository with agent-workflow and report differences without editing files."
+  short_description: "Check the plugin version and project rules"
+  default_prompt: "Use $check to ask before first installation, resume approved setup and ask separately before updating the plugin or project rules."

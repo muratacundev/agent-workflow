@@ -1,18 +1,18 @@
 {
   "name": "agent-workflow",
-  "version": "1.3.6",
+  "version": "2.0.0",
+  "license": "MIT-0",
   "author": { "name": "Murat Acun" },
-  "description": "Set up, check and update Agent Workflow while preserving project-specific rules.",
+  "description": "Check the plugin version and project rules. Ask before setup and request separate approval for plugin and project updates.",
   "skills": "./skills/",
   "interface": {
     "displayName": "Agent Workflow",
-    "shortDescription": "Set up, check and update project workflow rules.",
+    "shortDescription": "Check the plugin version and project rules.",
     "category": "Productivity",
     "capabilities": ["Read", "Write"],
     "defaultPrompt": [
-      "Set up Agent Workflow in this project and preserve existing files.",
-      "Audit this repository against Agent Workflow and report differences without editing files.",
-      "Update Agent Workflow and review local rules with me before removing any duplicates."
+      "Check Agent Workflow. Ask before first installation, resume approved setup and ask separately before updating the plugin or project rules.",
+      "Run a read-only Agent Workflow check. Report differences without installing or editing anything."
     ]
   }
 }
