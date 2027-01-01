@@ -16,7 +16,7 @@ Keep only the latest state below. Replace stale information and remove unused li
 
 - Last updated and current goal —
 - Acceptance criteria —
-- Relevant decision — <!-- Link to the matching heading in PROJECT_DECISIONS.md. -->
+- Relevant context — <!-- Link to the matching heading in PROJECT_MEMORY.md instead of copying the entry. -->
 - Main project branch, verified commit and local changes —
 - Last verified state on GitHub —
 

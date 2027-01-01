@@ -1,6 +1,6 @@
 # Agent Workflow
 
-Agent Workflow is a plugin for Codex and Claude Code. You make the product decisions. The agent builds a working version, verifies it and opens it for you to try. Both tools use the same project instructions. A private handoff lets you resume work in a later session, even if you switch tools.
+Agent Workflow is a plugin for Codex and Claude Code. You make the product decisions. The agent builds a working version, verifies it and opens it for you to try. Both tools use the same instructions, a private handoff for the current task and [project memory](#project-memory) for decisions and lessons that should survive across sessions.
 
 One skill, [`agent-workflow:check`](skills/check/SKILL.md), handles setup, checks and updates.
 
@@ -72,6 +72,10 @@ To compare against a different checkout, provide its path and request a read-onl
 
 Setup and updates preserve your project README, local rules, private records and unrelated changes. The agent leaves older workflow guides in place. The skill never commits or pushes.
 
+### Upgrade existing decisions
+
+If your private repository contains `PROJECT_DECISIONS.md`, `check` includes [migration](skills/check/SKILL.md#migrate-project-memory) in the proposed project update. Once approved, the helper renames the original file to `PROJECT_MEMORY.md` and verifies that its bytes match. The agent then organizes the entries, updates references and checks every original detail against the result. If both files exist, the helper stops and preserves both for reconciliation.
+
 ### Review project rules
 
 The agent checks which rules were added, changed, preserved or removed and flags any unexpected loss. If it finds project-specific rules, it [offers a detailed review](skills/check/SKILL.md#offer-a-project-rule-review), even when the workflow is current. It skips the question if you already chose or requested only a report.
@@ -86,13 +90,23 @@ The agent uses the project folder name to identify its private sibling. For a pr
 notebook/                     notebook-internal/
 ├── AGENTS.md                 ├── AGENTS.md
 └── CLAUDE.md                 ├── HANDOFF.md
-                              └── PROJECT_DECISIONS.md
+                              └── PROJECT_MEMORY.md
 ```
 
 - In **`notebook/`**, [Codex](https://learn.chatgpt.com/docs/agent-configuration/agents-md) reads [`AGENTS.md`](templates/project/AGENTS.md). [Claude Code](https://code.claude.com/docs/en/memory) loads the same instructions through the `@AGENTS.md` import in [`CLAUDE.md`](templates/project/CLAUDE.md).
-- In **`notebook-internal/`**, [`AGENTS.md`](templates/project-internal/AGENTS.md) defines privacy rules. [`HANDOFF.md`](templates/project-internal/HANDOFF.md) records language preferences, setup status, verification date, latest test and next step. [`PROJECT_DECISIONS.md`](templates/project-internal/PROJECT_DECISIONS.md) records approved decisions and open questions. On GitHub this repository must be **Private**. Contributors without access can still use the shared instructions.
+- In **`notebook-internal/`**, [`AGENTS.md`](templates/project-internal/AGENTS.md) defines privacy rules. [`HANDOFF.md`](templates/project-internal/HANDOFF.md) records language preferences, setup status, verification date, latest test and next step. [`PROJECT_MEMORY.md`](templates/project-internal/PROJECT_MEMORY.md) holds long-term project knowledge. On GitHub this repository must be **Private**. Contributors without access can still use the shared instructions.
 
 Once the [first working version passes verification](templates/project/AGENTS.md#verify-the-result), the agent writes `notebook/README.md` in the project language using tested setup, launch and verification steps. If a README exists, the agent updates only the relevant sections and preserves your content.
+
+## Project memory
+
+The project's [working instructions](templates/project/AGENTS.md#project-memory) guide memory use during normal work. You don't need to run `check` for each task.
+
+- **Read selectively.** With private access, the agent starts with the handoff, checks the Git state and reads the project overview and headings. It looks up relevant entries when starting a task, changing scope, making a decision or investigating a problem.
+- **Keep useful evidence.** The agent records product and technical decisions, preferences, verified lessons and known limitations. It keeps future ideas and open questions separate from approvals. For example, after fixing a checkout bug, it can save the conditions, failed approach and tested solution. The handoff links to the entry.
+- **Keep it current.** The agent revises affected entries, resolves open questions and retains useful lessons from fixed issues. Questions and report-only checks leave files unchanged. Each project keeps its own private memory.
+
+With access, `check` inspects the memory structure and links. It can also [review memory](skills/check/SKILL.md#offer-a-memory-review) for stale information, duplicates and conflicts if you choose. A review does not authorize edits.
 
 ## Example conversations
 

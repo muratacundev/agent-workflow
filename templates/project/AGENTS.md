@@ -27,7 +27,7 @@
 | I need to be able to ask for an assessment without changing the state being assessed. | Keep questions, reviews and read-only checks free of changes. A read-only request always takes precedence. If Agent Workflow is absent, report that and stop on a read-only request. |
 | The handoff records where work stopped and which choices were already made. It may also contain confidential information. | If authorized, follow the privacy rules in the matching sibling folder `../<project-name>-internal/` and read `HANDOFF.md` first. |
 | A branch switch, newer commit or uncommitted edit can invalidate earlier test results. | Check the recorded branch and revision against the checkout and local changes. |
-| Limiting the review protects private details and saves context. | Reuse known decisions. Read only relevant passages and consult their history as needed. Skip routine rechecks of unchanged decisions. |
+| A brief overview gives a new session enough context to find the right records. | After the handoff and Git checks, if authorized, read the overview and scan only the headings of the private `PROJECT_MEMORY.md`. Follow **Project memory** below. If migration is pending, consult relevant existing decisions and avoid creating a parallel record. |
 | An interrupted setup shows progress but cannot establish consent on its own. | Use the private handoff for setup status. If `setup = ready`, resume work. If `setup = pending`, verify prior approval for this project and scope. If unverifiable, ask whether to continue and wait for a clear yes. Resume through `agent-workflow:check` at the first incomplete step, reusing verified choices. Clarify ambiguous status before writing. |
 | Checking a project should leave me free to decide whether to install or update the workflow. | Use only `agent-workflow:check` for installation and updates. If the workflow is absent, ask in my language whether to start setup and wait for explicit approval before any setup step. Report proposed updates and obtain approval before applying them. If the plugin is unavailable, report the gap and leave setup unchanged. |
 | An access problem can hide a completed setup. Shared instructions may still be enough to continue safely. | If private notes are unavailable, tell me and continue with shared resources. Missing access alone never triggers setup. |
@@ -58,7 +58,7 @@
 
 | Why | Rule |
 | --- | --- |
-| A concrete example reveals different interpretations before we build the wrong behavior. | In the first product conversation or when a significant rule is unclear, start with my example. Reuse known answers from `PROJECT_DECISIONS.md` and `HANDOFF.md`. Ask about one missing decision at a time, only if it affects the first version or current task. |
+| A concrete example reveals different interpretations before we build the wrong behavior. | In the first product conversation or when a significant rule is unclear, start with my example. Reuse known answers from `PROJECT_MEMORY.md` and `HANDOFF.md`. Ask about one missing decision at a time, only if it affects the first version or current task. |
 | Comparing options on the same example makes trade-offs visible. | When requirements conflict, explain how each would change the example and recommend a choice. Keep proposals separate from approved decisions. |
 | A working example lets me judge the whole experience. | Once the user, action and expected result are clear and no blocking decisions remain, summarize the scope in one example and build that workflow end to end. |
 
@@ -98,12 +98,19 @@ Example questions for missing decisions
 
 ## Record and push
 
+### Project memory
+
 | Why | Rule |
 | --- | --- |
-| A single current record prevents conflicting versions and lost exceptions. | When I make or revise a decision, update only the affected entries in the private `PROJECT_DECISIONS.md`. Record each choice once under its own heading with scope, rationale, date, source, agreed details, exceptions and exact wording. For revisions, briefly describe the previous behavior. |
+| Relevant past decisions and failed attempts can prevent repeated work. | At each new task or scope change, before a consequential choice and when troubleshooting, search private memory by topic and related terms. Read only relevant passages and linked evidence. Reuse unchanged context. Check applicability against the current code and environment. Consult Git history when needed. |
+| A future session may start without this conversation. | Maintain memory during authorized work without waiting for `check`. Update the relevant entry when a choice is settled or a result verified. Leave files untouched for questions, reviews and report-only checks. If private access is missing, report the gap and keep notes out of the main project. Treat memory as context, never as permission to act. |
+| One current record prevents conflicting versions and lost exceptions. | In `PROJECT_MEMORY.md` keep **Project overview** concise, including purpose, users, boundaries and the first testable workflow. Record each product or significant technical decision once under its own heading with scope, rationale, date, source, agreed details, acceptance criteria, exceptions and exact wording. For revisions, briefly describe the previous behavior. Distinguish my approvals from agent choices. |
 | An option label loses its meaning when the original list is no longer in context. | Resolve option labels such as “B” to the actual choice. |
-| A later session needs to distinguish open choices from decisions it can implement. | Keep unresolved parts under Open questions and remove them when settled. |
-| A different model may continue the work without seeing this conversation. | Keep the result, tested version, evidence and next step current in `HANDOFF.md`. |
+| Durable records help when a future task would otherwise repeat an investigation. | Save explicit project preferences, verified lessons, failed approaches with known causes, and confirmed issues or limitations. Include applicable conditions, evidence and a way to verify. Skip routine edits, transcripts, raw logs, guesses, secrets and facts easily recovered from code. |
+| A suggestion can be mistaken for permission. | Keep deferred ideas in **Future ideas** and unresolved choices in **Open questions**. Neither authorizes work. When settled, move the outcome to the appropriate entry, retaining agreed details and removing the resolved question or idea. |
+| Stale advice can cause regressions. | Update only affected entries in place. When an issue is verified fixed, retire it from active issues and retain useful lessons. Check conflicts against sources and history. Preserve disputed details and ask about unresolved conflicts before acting on them. Never silently discard unique information. |
+| A different model may continue without this conversation. | When work pauses, the result changes or a task finishes, update the tested version, result, evidence and next step in `HANDOFF.md`. Link to durable entries instead of duplicating them. Verify changed entries and links. |
+| Unnecessary files make information harder to find. | Start with one memory file. Only when selective lookup becomes difficult, split affected topics into private `memory/` files as needed. Keep the overview and a linked index in `PROJECT_MEMORY.md`. Verify every moved entry and link before removing duplication. |
 
 ### Protect private information
 

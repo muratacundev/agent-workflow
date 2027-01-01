@@ -1,5 +1,6 @@
-"""Create missing Agent Workflow files in a prepared project or its private sibling."""
+"""Install missing workflow files or inspect and migrate approved private memory."""
 import argparse
+import os
 import subprocess
 from pathlib import Path
 
@@ -9,7 +10,9 @@ SOURCE = Path(__file__).resolve().parents[3]
 MAIN_TEMPLATE = SOURCE / "templates/project"
 PRIVATE_TEMPLATE = SOURCE / "templates/project-internal"
 PROJECT_FILES = ("AGENTS.md", "CLAUDE.md")
-NOTES = ("AGENTS.md", "HANDOFF.md", "PROJECT_DECISIONS.md")
+MEMORY = "PROJECT_MEMORY.md"
+LEGACY = "PROJECT_DECISIONS.md"
+NOTES = ("AGENTS.md", "HANDOFF.md", MEMORY)
 
 
 def require_root(path):
@@ -45,6 +48,57 @@ def private_files(project, chat, language):
     return files
 
 
+def memory_state(root):
+    # Check only the two known names. Never follow a link outside the private root.
+    for name in (LEGACY, MEMORY):
+        path = root / name
+        if path.is_symlink() or path.resolve() != path or (path.exists() and not path.is_file()):
+            raise SystemExit(f"Unsafe private record: {name}")
+    if (root / LEGACY).is_file():
+        if (root / MEMORY).is_file():
+            raise SystemExit("Both private records exist. Preserve both and reconcile before proceeding.")
+        return LEGACY
+    return MEMORY if (root / MEMORY).is_file() else None
+
+
+def check_memory_destination(root):
+    # A missing working file may be a pending deletion or a Git conflict.
+    git = ["git", "--no-optional-locks", "-C", str(root)]
+    pending = subprocess.check_output(
+        [*git, "status", "--porcelain=v1", "--no-renames", "--", LEGACY, MEMORY],
+    )
+    for entry in pending.splitlines():
+        if b"U" in entry[:2] or entry[:2] in (b"AA", b"DD") or b"D" in entry[:2]:
+            raise SystemExit("Review pending deletions or merge conflicts before writing memory.")
+    ignored = subprocess.run([*git, "check-ignore", "-q", "--", MEMORY])
+    if ignored.returncode != 1:
+        raise SystemExit("Cannot verify that Git can track the new private memory file.")
+
+
+def migrate_memory(root, state):
+    if state == MEMORY:
+        print(f"Preserved {MEMORY}. Verify the layout and links.")
+        return
+    if state != LEGACY:
+        raise SystemExit("No decision file found. Check private history before creating memory.")
+
+    check_memory_destination(root)
+    # Move the original file without parsing, translating or rewriting any of its bytes.
+    source, target = root / LEGACY, root / MEMORY
+    original = source.read_bytes()
+    if os.name == "nt":
+        # Windows rename refuses an existing destination. POSIX rename replaces it.
+        source.rename(target)
+    else:
+        os.link(source, target, follow_symlinks=False)
+        if not source.samefile(target) or target.read_bytes() != original:
+            raise SystemExit("Private record changed. Keep both paths and review.")
+        source.unlink()
+    if target.read_bytes() != original:
+        raise SystemExit("Memory changed during migration. Stop and review private history.")
+    print(f"Verified exact transfer to {MEMORY}. Reconcile headings and update links.")
+
+
 def create_missing(root, files):
     # Check every path before creating files so a collision leaves no partial setup.
     missing = []
@@ -71,9 +125,18 @@ def create_missing(root, files):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument(
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument(
         "--private", nargs=2, metavar=("CHAT_LANGUAGE", "PROJECT_LANGUAGE"),
         help="create private notes in the already verified sibling Git root",
+    )
+    mode.add_argument(
+        "--check-memory", action="store_true",
+        help="inspect only private record names in the authorized sibling",
+    )
+    mode.add_argument(
+        "--migrate-memory", action="store_true",
+        help="rename the private decision file after migration approval",
     )
     args = parser.parse_args()
     project = Path.cwd().resolve()
@@ -89,9 +152,20 @@ def main():
     ):
         parser.error("Run setup from the intended main project, outside the workflow source.")
     require_root(project)
-    if args.private:
+    if args.private or args.check_memory or args.migrate_memory:
         sibling = project.with_name(project.name + "-internal")
         require_root(sibling)
+        state = memory_state(sibling)
+        if args.check_memory:
+            print(f"Private record: {state or 'missing'}")
+            return
+        if args.migrate_memory:
+            migrate_memory(sibling, state)
+            return
+        if state == LEGACY:
+            parser.error("Existing decisions found. Obtain migration approval before creating memory.")
+        if state is None:
+            check_memory_destination(sibling)
         create_missing(sibling, private_files(project, *args.private))
     else:
         create_missing(project, project_files())
