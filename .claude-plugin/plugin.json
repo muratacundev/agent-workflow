@@ -1,7 +1,9 @@
 {
   "name": "agent-workflow",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "license": "MIT-0",
-  "author": { "name": "Murat Acun" },
-  "description": "Check the plugin version and project rules. Ask before setup and request separate approval for plugin and project updates."
+  "author": {
+    "name": "Murat Acun"
+  },
+  "description": "Use run for approved setup, updates and session handoff. Use check to audit project rules, memory and context usage."
 }

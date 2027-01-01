@@ -170,7 +170,7 @@ def main():
         or project == reference
         or (
             (project / "templates/project/AGENTS.md").is_file()
-            and (project / "skills/check/scripts/compare.py").is_file()
+            and any((project / "skills" / skill / "scripts/compare.py").is_file() for skill in ("run", "check"))
         )
     ):
         print("This is the reference repository. Run the check from the project you want to review.")

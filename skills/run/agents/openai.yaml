@@ -1,0 +1,4 @@
+interface:
+  display_name: "Run Agent Workflow"
+  short_description: "Set up, update or resume work on this project"
+  default_prompt: "Use $run to check Agent Workflow, ask before setup or updates and suggest where to resume."

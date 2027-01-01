@@ -1,18 +1,20 @@
 {
   "name": "agent-workflow",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "license": "MIT-0",
-  "author": { "name": "Murat Acun" },
-  "description": "Check the plugin version and project rules. Ask before setup and request separate approval for plugin and project updates.",
+  "author": {
+    "name": "Murat Acun"
+  },
+  "description": "Use run for approved setup, updates and session handoff. Use check to audit project rules, memory and context usage.",
   "skills": "./skills/",
   "interface": {
     "displayName": "Agent Workflow",
-    "shortDescription": "Check the plugin version and project rules.",
+    "shortDescription": "Resume project work or audit rules and memory.",
     "category": "Productivity",
     "capabilities": ["Read", "Write"],
     "defaultPrompt": [
-      "Check Agent Workflow. Ask before first installation, resume approved setup and ask separately before updating the plugin or project rules.",
-      "Run a read-only Agent Workflow check. Report differences without installing or editing anything."
+      "Use agent-workflow:run to check for updates, ask before setup or changes and suggest the next step.",
+      "Use agent-workflow:check to audit project rules and memory, including unnecessary token use. Report only."
     ]
   }
 }

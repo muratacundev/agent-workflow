@@ -1,22 +1,12 @@
 # Project handoff
 
-## Project settings
-
-```ini
-setup = pending
-setup_verified_on =
-conversation_language =
-project_language =
-```
-
-<!-- Keep this block in the private repository. Preserve the keys and the values pending and ready.
-Keep only the latest state below. Replace stale information and remove unused lines. -->
+<!-- Keep only the latest state below. Replace stale information and remove unused lines. -->
 
 ## Current work
 
 - Last updated and current goal —
 - Acceptance criteria —
-- Relevant context — <!-- Link to the matching heading in PROJECT_MEMORY.md instead of copying the entry. -->
+- Relevant context — <!-- Link to the matching heading in the relevant topic file instead of copying the entry. -->
 - Main project branch, verified commit and local changes —
 - Last verified state on GitHub —
 

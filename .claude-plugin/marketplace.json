@@ -8,7 +8,7 @@
     {
       "name": "agent-workflow",
       "source": "./",
-      "description": "Check the plugin version and project rules. Ask before setup and request separate approval for plugin and project updates."
+      "description": "Use run for approved setup, updates and session handoff. Use check to audit project rules, memory and context usage."
     }
   ]
 }
